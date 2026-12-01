@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reseller Fee & Profit Calculator: eBay, Poshmark, Mercari, Depop, Etsy, Whatnot | Keelsheets</title>
+<meta name="description" content="Free calculator: see platform fees, net profit and ROI for one sale on eBay, Poshmark, Mercari, Depop, Etsy and Whatnot side by side, plus the price you need to hit your target profit.">
+<link rel="canonical" href="https://keelsheets.github.io/reseller-fee-calculator/">
+<meta property="og:title" content="Free Reseller Fee & Profit Calculator">
+<meta property="og:description" content="Compare what you actually keep on eBay, Poshmark, Mercari, Depop, Etsy and Whatnot.">
+<style>
+:root{--navy:#14324A;--teal:#1F8A84;--sand:#F4EBDD;--coral:#C8503A;--bg:#FBF8F3;--card:#FFFFFF;--text:#1B2A36;--muted:#5A6B78;--line:#E2DACD;--input:#FFFDF8;--pos:#1F7A5C;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#9CC3E0;--teal:#4FC2BA;--sand:#22303B;--coral:#F08A73;--bg:#121A21;--card:#18232C;--text:#E6EDF2;--muted:#9AABB8;--line:#2C3B47;--input:#111A21;--pos:#5DD3A6;}}
+:root[data-theme="dark"]{--navy:#9CC3E0;--teal:#4FC2BA;--sand:#22303B;--coral:#F08A73;--bg:#121A21;--card:#18232C;--text:#E6EDF2;--muted:#9AABB8;--line:#2C3B47;--input:#111A21;--pos:#5DD3A6;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--teal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.site{padding:18px 0;border-bottom:1px solid var(--line)}
+header.site a{font-weight:700;color:var(--navy);text-decoration:none;letter-spacing:.2px}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;color:var(--navy);margin:28px 0 8px}
+.lede{color:var(--muted);margin:0 0 24px;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+label{display:block;font-size:.9rem;font-weight:600;margin:12px 0 4px}
+label small{font-weight:400;color:var(--muted)}
+input,select{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--input);color:var(--text);font-size:1rem}
+input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.big{font-size:2.2rem;font-weight:800;color:var(--pos);margin:4px 0}
+.big.neg{color:var(--coral)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpi{background:var(--sand);border-radius:10px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:1.15rem;color:var(--navy)}
+.kpi span{font-size:.78rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tr.best td{font-weight:700;color:var(--pos)}
+.tablewrap{overflow-x:auto}
+h2{color:var(--navy);font-size:1.3rem;margin:36px 0 12px}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+.rates td input{width:84px;padding:6px}
+.cta{background:var(--navy);color:#fff;border-radius:14px;padding:22px;margin:32px 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+:root[data-theme="dark"] .cta{color:#0f1a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta{color:#0f1a22}}
+.cta p{margin:4px 0 0;opacity:.9}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px}
+.btn.alt{background:transparent;border:2px solid currentColor;color:inherit}
+.note{font-size:.85rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M3 15h18l-3 5H6z" fill="#1F8A84"/><path d="M12 3v11M12 3l6 9h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Keelsheets</a></div></header>
+<main class="wrap">
+  <h1>Reseller Fee &amp; Profit Calculator</h1>
+  <p class="lede">Enter one sale. See the fees, what you actually keep and your ROI on eBay, Poshmark, Mercari, Depop, Etsy and Whatnot, plus the price you'd need to hit your target profit.</p>
+
+  <div class="grid">
+    <section class="card" aria-label="Sale details">
+      <label for="platform">Platform</label>
+      <select id="platform"></select>
+      <div class="row2">
+        <div><label for="price">Sale price ($)</label><input id="price" type="number" min="0" step="0.01" inputmode="decimal" value="45"></div>
+        <div><label for="shipCharged">Shipping buyer paid <small>($)</small></label><input id="shipCharged" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+      </div>
+      <div class="row2">
+        <div><label for="itemCost">What you paid <small>($)</small></label><input id="itemCost" type="number" min="0" step="0.01" inputmode="decimal" value="8"></div>
+        <div><label for="shipCost">Your shipping cost <small>($)</small></label><input id="shipCost" type="number" min="0" step="0.01" inputmode="decimal" value="7.5"></div>
+      </div>
+      <div class="row2">
+        <div><label for="otherCosts">Other costs <small>(repairs, ads)</small></label><input id="otherCosts" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+        <div><label for="target">Target profit <small>($)</small></label><input id="target" type="number" min="0" step="0.01" inputmode="decimal" value="20"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-live="polite" aria-label="Result">
+      <div class="note" id="resPlatform">You keep</div>
+      <div class="big" id="resNet">$0.00</div>
+      <div class="kpis">
+        <div class="kpi"><b id="resFee">$0</b><span>platform fee</span></div>
+        <div class="kpi"><b id="resMargin">0%</b><span>profit margin</span></div>
+        <div class="kpi"><b id="resRoi">0%</b><span>ROI on cost</span></div>
+      </div>
+      <p class="note" style="margin-top:14px">To make <b id="resTargetAmt">$20</b> profit on <span id="resTargetPlat">eBay</span>, list at <b id="resTargetPrice">$0</b> or more.</p>
+    </section>
+  </div>
+
+  <h2>Same sale, every platform</h2>
+  <div class="card tablewrap">
+    <table id="compare">
+      <thead><tr><th>Platform</th><th>Fee</th><th>You keep</th><th>Margin</th><th>Price for target</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <details>
+      <summary>Adjust fee rates</summary>
+      <p class="note">Platforms change their fees often, and many vary by category, seller level or promotion. The defaults are starting estimates, so check each platform's current fee page and edit them here. Your edits stay in this browser only.</p>
+      <div class="tablewrap"><table class="rates" id="rates">
+        <thead><tr><th>Platform</th><th>Fee %</th><th>Fixed $</th><th>Fee on shipping</th><th>Flat-fee threshold $</th><th>Flat fee $</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p><button type="button" id="resetRates">Reset to defaults</button></p>
+    </details>
+  </div>
+
+  <div class="cta">
+    <div>
+      <strong style="font-size:1.15rem">Track every flip, not just one</strong>
+      <p>The free Excel and Google Sheets tracker logs each item, works out fees and profit automatically, and shows your profit by month.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" id="ctaLite" href="#">Get the free tracker</a>
+      <a class="btn alt" id="ctaFull" href="#">See the full version</a>
+    </div>
+  </div>
+
+  <h2>How the calculation works</h2>
+  <p><b>You keep</b> = sale price + shipping the buyer paid − platform fee − your shipping cost − what you paid − other costs.</p>
+  <p><b>Platform fee</b> = (sale price, plus shipping where the platform charges a fee on it) × fee % + fixed fee. Platforms with a flat fee under a price threshold (for example, Poshmark's flat fee on low-priced items) use that flat fee instead.</p>
+
+  <h2>FAQ</h2>
+  <h3>Are these fee rates exact?</h3>
+  <p>No. They're starting estimates. Real fees vary by category, seller level, promoted listings, payment method and country, and platforms update them regularly. Use "Adjust fee rates" to match your own fee statement.</p>
+  <h3>Does this include sales tax?</h3>
+  <p>No. Marketplaces generally collect and pay sales tax on the buyer's side, so it's left out of your profit.</p>
+  <h3>Is my data saved or sent anywhere?</h3>
+  <p>No. Everything runs in your browser. Only custom fee rates are remembered, and only on this device.</p>
+  <p class="note">Not financial or tax advice.</p>
+</main>
+<footer><div class="wrap">© 2026 Keelsheets · Free tools and spreadsheet templates for people who sell things.</div></footer>
+
+<script src="../assets/fees.js"></script>
+<script src="../assets/links.js"></script>
+<script>
+(function(){
+  var F = window.KeelFees, $ = function(id){return document.getElementById(id);};
+  var DEFAULTS = JSON.parse(JSON.stringify(F.PLATFORMS));
+  var plats = load();
+  function load(){ try{ var s = localStorage.getItem("keel_rates_v1"); if(s){ var p = JSON.parse(s); if(Array.isArray(p) && p.length===DEFAULTS.length) return p; } }catch(e){} return JSON.parse(JSON.stringify(DEFAULTS)); }
+  function save(){ try{ localStorage.setItem("keel_rates_v1", JSON.stringify(plats)); }catch(e){} }
+  var money = function(n){ var s = Math.abs(n).toLocaleString("en-US",{style:"currency",currency:"USD"}); return n<0 ? "−"+s : s; };
+  var pct = function(n){ return n===null ? "—" : (n*100).toFixed(1)+"%"; };
+  function inputs(){ return { price:$("price").value, shippingCharged:$("shipCharged").value, shippingCost:$("shipCost").value, itemCost:$("itemCost").value, otherCosts:$("otherCosts").value }; }
+
+  plats.forEach(function(p,i){ var o=document.createElement("option"); o.value=i; o.textContent=p.name; $("platform").appendChild(o); });
+
+  function renderRates(){
+    var tb = document.querySelector("#rates tbody"); tb.innerHTML="";
+    plats.forEach(function(p,i){
+      var tr=document.createElement("tr");
+      tr.innerHTML = "<td>"+p.name+"</td>"+
+        "<td><input type='number' step='0.1' min='0' data-i='"+i+"' data-k='pct' value='"+(p.pct*100).toFixed(1)+"' aria-label='"+p.name+" fee percent'></td>"+
+        "<td><input type='number' step='0.01' min='0' data-i='"+i+"' data-k='fixed' value='"+p.fixed+"' aria-label='"+p.name+" fixed fee'></td>"+
+        "<td><input type='checkbox' data-i='"+i+"' data-k='onShipping' "+(p.onShipping?"checked":"")+" aria-label='"+p.name+" fee on shipping' style='width:auto'></td>"+
+        "<td><input type='number' step='0.01' min='0' data-i='"+i+"' data-k='threshold' value='"+p.threshold+"' aria-label='"+p.name+" threshold'></td>"+
+        "<td><input type='number' step='0.01' min='0' data-i='"+i+"' data-k='flatBelow' value='"+p.flatBelow+"' aria-label='"+p.name+" flat fee'></td>";
+      tb.appendChild(tr);
+    });
+  }
+
+  function update(){
+    var inp = inputs(), target = parseFloat($("target").value)||0;
+    var sel = plats[$("platform").value||0], r = F.breakdown(sel, inp);
+    $("resPlatform").textContent = "You keep on " + sel.name;
+    $("resNet").textContent = money(r.net); $("resNet").className = "big" + (r.net<0?" neg":"");
+    $("resFee").textContent = money(r.fee); $("resMargin").textContent = pct(r.margin); $("resRoi").textContent = pct(r.roi);
+    $("resTargetAmt").textContent = money(target); $("resTargetPlat").textContent = sel.name;
+    var tp = F.priceForProfit(sel, inp, target); $("resTargetPrice").textContent = tp===null ? "n/a" : money(tp);
+    var rows = plats.map(function(p){ return {p:p, r:F.breakdown(p, inp), t:F.priceForProfit(p, inp, target)}; });
+    var best = Math.max.apply(null, rows.map(function(x){return x.r.net;}));
+    var tb = document.querySelector("#compare tbody"); tb.innerHTML = "";
+    rows.forEach(function(x){
+      var tr=document.createElement("tr"); if(x.r.net===best) tr.className="best";
+      tr.innerHTML="<td>"+x.p.name+"</td><td>"+money(x.r.fee)+"</td><td>"+money(x.r.net)+"</td><td>"+pct(x.r.margin)+"</td><td>"+(x.t===null?"n/a":money(x.t))+"</td>";
+      tb.appendChild(tr);
+    });
+  }
+
+  document.addEventListener("input", function(e){
+    var k = e.target.getAttribute("data-k");
+    if(k){ var i=+e.target.getAttribute("data-i"), v = k==="onShipping" ? e.target.checked : (parseFloat(e.target.value)||0);
+      plats[i][k] = k==="pct" ? v/100 : v; save(); }
+    update();
+  });
+  document.addEventListener("change", update);
+  $("resetRates").addEventListener("click", function(){ plats = JSON.parse(JSON.stringify(DEFAULTS)); save(); renderRates(); update(); });
+
+  var L = window.KEEL_LINKS || {};
+  if(L.lite) $("ctaLite").href = L.lite; if(L.full) $("ctaFull").href = L.full;
+  renderRates(); update();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Are these fee rates exact?","acceptedAnswer":{"@type":"Answer","text":"No. They're starting estimates. Real fees vary by category, seller level, promotions, payment method and country. Use Adjust fee rates to match your own statement."}},
+{"@type":"Question","name":"Does this include sales tax?","acceptedAnswer":{"@type":"Answer","text":"No. Marketplaces generally collect and pay sales tax on the buyer's side, so it's left out of your profit."}},
+{"@type":"Question","name":"Is my data saved or sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser. Only custom fee rates are remembered, and only on this device."}}]}
+</script>
+</body>
+</html>
